@@ -1,0 +1,10 @@
+{
+  "Najważniejsze": { "RMF24": "https://www.rmf24.pl/feed", "Polsat News": "https://www.polsatnews.pl/rss/wszystkie.xml" },
+  "Polska": { "RMF24": "https://www.rmf24.pl/fakty/polska/feed", "Polsat News": "https://www.polsatnews.pl/rss/polska.xml" },
+  "Świat": { "RMF24": "https://www.rmf24.pl/fakty/swiat/feed", "Polsat News": "https://www.polsatnews.pl/rss/swiat.xml" },
+  "Gospodarka": { "RMF24": "https://www.rmf24.pl/ekonomia/feed", "Polsat News": "https://www.polsatnews.pl/rss/biznes.xml" },
+  "Sport": { "RMF24": "https://www.rmf24.pl/sport/feed", "Polsat News": "https://www.polsatnews.pl/rss/sport.xml" },
+  "Technologia": { "Polsat News": "https://www.polsatnews.pl/rss/technologie.xml" },
+  "Nauka": { "RMF24": "https://www.rmf24.pl/nauka/feed" },
+  "Kultura": { "RMF24": "https://www.rmf24.pl/kultura/feed", "Polsat News": "https://www.polsatnews.pl/rss/kultura.xml" }
+}
