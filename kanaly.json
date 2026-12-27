@@ -1,10 +1,12 @@
 {
-  "Najważniejsze": { "RMF24": "https://www.rmf24.pl/feed", "Polsat News": "https://www.polsatnews.pl/rss/wszystkie.xml" },
-  "Polska": { "RMF24": "https://www.rmf24.pl/fakty/polska/feed", "Polsat News": "https://www.polsatnews.pl/rss/polska.xml" },
-  "Świat": { "RMF24": "https://www.rmf24.pl/fakty/swiat/feed", "Polsat News": "https://www.polsatnews.pl/rss/swiat.xml" },
-  "Gospodarka": { "RMF24": "https://www.rmf24.pl/ekonomia/feed", "Polsat News": "https://www.polsatnews.pl/rss/biznes.xml" },
-  "Sport": { "RMF24": "https://www.rmf24.pl/sport/feed", "Polsat News": "https://www.polsatnews.pl/rss/sport.xml" },
-  "Technologia": { "Polsat News": "https://www.polsatnews.pl/rss/technologie.xml" },
-  "Nauka": { "RMF24": "https://www.rmf24.pl/nauka/feed" },
-  "Kultura": { "RMF24": "https://www.rmf24.pl/kultura/feed", "Polsat News": "https://www.polsatnews.pl/rss/kultura.xml" }
+  "pomijaj": ["PiS", "Koalicja Obywatelska", "Koalicji Obywatelskiej", "Konfederacj*", "Lewic*", "PSL", "Polska 2050", "Polski 2050", "Partia Razem", "Sejm*", "poseł", "posłank*", "posłowie", "Premier League", "NBA", "piłkarz*", "piłkarsk*", "horoskop*", "Lotto", "celebryt*", "sylwest*", "statków wycieczkowych"],
+  "działy": {
+    "Najważniejsze": { "Euronews": "https://pl.euronews.com/rss", "Defence24": "https://defence24.pl/_rss", "OSW": "https://www.osw.waw.pl/pl/rss.xml", "XYZ": "https://xyz.pl/feed/" },
+    "Świat": { "Euronews": "https://pl.euronews.com/rss", "Polsat News": "https://www.polsatnews.pl/rss/swiat.xml", "RMF24": "https://www.rmf24.pl/fakty/swiat/feed" },
+    "Wojsko": { "Defence24": "https://defence24.pl/_rss", "Konflikty.pl": "https://www.konflikty.pl/feed/" },
+    "Geopolityka": { "OSW": "https://www.osw.waw.pl/pl/rss.xml", "Konflikty.pl": "https://www.konflikty.pl/feed/" },
+    "Gospodarka i biznes": { "Euronews": "https://pl.euronews.com/rss?level=vertical&name=business", "XYZ": "https://xyz.pl/feed/", "Forsal": { "url": "https://forsal.pl/.feed", "bez": ["Twoje pieniadze", "Twoje pieniądze", "Praca", "Lifestyle", "Finanse osobiste", "Nieruchomości", "Edukacja", "Kariera", "Zdrowie"] } },
+    "Energetyka": { "Energetyka24": "https://energetyka24.com/_rss" },
+    "Po angielsku": { "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml", "Defense News": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml" }
+  }
 }
