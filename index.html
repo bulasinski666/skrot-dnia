@@ -42,11 +42,9 @@ main{flex:1;overflow-y:auto}
 </style></head><body>
 <header><div class="in top"><h1>Skrót dnia</h1>
 <button id="find" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-<button id="refresh" aria-label="Odśwież"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6M20 3.5v5.1h-5.1"/></svg></button></div>
-<div class="in" id="qb" hidden><input id="q" type="search" placeholder="Szukaj w pobranych wiadomościach" aria-label="Szukaj w pobranych wiadomościach"></div>
+<button id="refresh" style="width:auto;display:flex;align-items:center;gap:8px;margin:0;padding:0 14px;border-radius:12px;background:#ffffff26;font-weight:650"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6M20 3.5v5.1h-5.1"/></svg>Odśwież</button></div><div class="in" id="qb" hidden><input id="q" type="search" placeholder="Szukaj w pobranych wiadomościach" aria-label="Szukaj w pobranych wiadomościach"></div>
 <nav class="in tabs" id="tabs" aria-label="Działy"></nav></header>
-<main id="main"><div id="msg" role="status" hidden><p class="in" id="msgt"></p></div><div id="list"></div>
-<div id="set" class="in set" hidden><h2>Redakcje</h2><div id="srcs"></div><p class="note">Własne działy dopisujesz w pliku kanaly.json na GitHubie. Zapisane wiadomości zostają tylko na tym telefonie.</p></div></main>
+<main id="main"><div id="msg" role="status" hidden><p class="in"><span id="msgt"></span> <a href="https://github.com/bulasinski666/skrot-dnia/actions/workflows/news.yml" target="_blank" rel="noopener noreferrer" style="color:var(--link);font-weight:650;white-space:nowrap">Pobierz najnowsze</a></p></div><div id="list"></div><div id="set" class="in set" hidden><h2>Redakcje</h2><div id="srcs"></div><p class="note">Własne działy dopisujesz w pliku kanaly.json na GitHubie. Zapisane wiadomości zostają tylko na tym telefonie.</p></div></main>
 <nav class="bar" aria-label="Widok"><button id="vnews">Wiadomości</button><button id="vsaved">Zapisane</button><button id="vset">Źródła</button></nav>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div id="card"><h2 id="rh"></h2><p class="meta" id="rm"></p><p id="rt"></p>
 <div class="acts"><a class="go" id="ro" target="_blank" rel="noopener noreferrer">Czytaj cały artykuł</a><button id="rs"></button><button id="rp">Udostępnij</button><button id="rc">Zamknij</button></div></div></div>
@@ -84,8 +82,7 @@ function go(t){tab=t;view='news';if(searching)toggle(false);say('');draw();$('ma
 async function refresh(){
   if(busy)return;busy=true;$('refresh').classList.add('on');let m='';
   try{const r=await fetch('news.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!Array.isArray(d.sections))throw 0;C=d;checked=Date.now();store('cache',C);
-    if(Date.now()-d.at>108e5)m='Ostatnia aktualizacja: '+ago(d.at)+'. Sprawdź zakładkę Actions na GitHubie.';else if(d.failed?.length)m='Nie udało się pobrać: '+d.failed.join(', ')+'.'}
-  catch{m='Brak połączenia.'+(C.at?' Pokazuję wiadomości pobrane '+ago(C.at)+'.':'')}
+    m='Newsy pobrane '+ago(d.at)+'.'+(d.failed?.length?' Bez: '+d.failed.join(', ')+'.':'')}  catch{m='Brak połączenia.'+(C.at?' Pokazuję wiadomości pobrane '+ago(C.at)+'.':'')}
   busy=false;say(m);const y=$('main').scrollTop;draw();$('main').scrollTop=y}
 const isSaved=a=>S.saved.some(s=>s.url===a.url),label=()=>$('rs').textContent=isSaved(cur)?'Usuń':'Zapisz';
 function show(a){cur=a;$('rh').textContent=a.title;$('ro').href=/^https:/.test(a.url)?a.url:'#';$('rm').textContent=meta(a);$('rt').textContent=a.sum||'Ten kanał podaje tylko tytuł. Resztę przeczytasz na stronie redakcji.';label();
