@@ -13,9 +13,10 @@ export function parse(xml, src, base) {
     const url = https(raw(x, 'link') || (alt && attr(alt, 'href')) || raw(x, 'guid') || 'x:', base);
     const html = raw(x, 'description') || raw(x, 'summary') || raw(x, 'content:encoded') || raw(x, 'content'), title = text(raw(x, 'title'));
     let sum = text(html); if (sum.startsWith(title)) sum = sum.slice(title.length).trim(); if (sum.length < 25) sum = ''; if (sum.length > 600) sum = sum.slice(0, 600).replace(/\s\S*$/, '') + '…';
-    const pic = (x.match(/<(enclosure|media:content|media:thumbnail)\s[^>]*>/gi) || []).find(e => /^image/.test(attr(e, 'type')) || /thumbnail/i.test(e) || /\.(jpe?g|png|webp)/i.test(attr(e, 'url'))), im = /<img\s[^>]*>/i.exec(html);
+    const pic = (x.match(/<(enclosure|media:content|media:thumbnail|link)\s[^>]*>/gi) || []).find(e => /^image/.test(attr(e, 'type')) || /^<media:thumbnail/i.test(e) || /\.(jpe?g|png|webp)/i.test(attr(e, 'url'))), im = /<img\s[^>]*>/i.exec(html);
+    const cats = [...x.matchAll(/<category[^>]*>([^<]*(?:<!\[CDATA\[[^\]]*\]\]>)?[^<]*)/gi)].map(m => attr(m[0], 'term') || dec(m[1].replace(/<!\[CDATA\[|\]\]>/g, '')).trim());
     const at = Date.parse(raw(x, 'pubDate') || raw(x, 'published') || raw(x, 'updated') || raw(x, 'dc:date')) || 0;
-    return { title, url, sum, src, img: pic ? https(attr(pic, 'url'), base) : im ? https(attr(im[0], 'src'), base) : '', at: Math.min(at, Date.now()) };
+    return { title, url, sum, cats, src, img: pic ? https(attr(pic, 'url') || attr(pic, 'href'), base) : im ? https(attr(im[0], 'src'), base) : '', at: Math.min(at, Date.now()) };
   }).filter(a => a.title && a.url);
 }
 async function get(u) {
@@ -25,9 +26,10 @@ async function get(u) {
   return new TextDecoder(e?.[1] || 'utf-8').decode(b);
 }
 if (process.argv[1]?.endsWith('pobierz.mjs')) {
-  const cfg = JSON.parse(await readFile('kanaly.json', 'utf8')), failed = new Set(), sources = new Set();
-  const sections = await Promise.all(Object.entries(cfg).map(async ([name, feeds]) => {
-    const got = await Promise.all(Object.entries(feeds).map(async ([src, u]) => { sources.add(src); try { return parse(await get(u), src, u); } catch (e) { console.log(`Błąd: ${name}, ${src}: ${e.message}`); failed.add(`${src} (${name})`); return []; } }));
+  const cfg = JSON.parse(await readFile('kanaly.json', 'utf8')), failed = new Set(), sources = new Set(), skip = cfg.pomijaj || [];
+  const bad = a => skip.some(w => new RegExp('(?<![\\p{L}\\d])' + w.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*$/, '\\p{L}*') + '(?![\\p{L}\\d])', /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w) ? 'u' : 'iu').test(a.title));
+  const sections = await Promise.all(Object.entries(cfg.działy || cfg).map(async ([name, feeds]) => {
+    const got = await Promise.all(Object.entries(feeds).map(async ([src, f]) => { const { url: u, bez = [] } = typeof f === 'string' ? { url: f } : f; sources.add(src); try { return parse(await get(u), src, u).filter(a => !bad(a) && !a.cats.some(c => bez.includes(c))).slice(0, 20).map(({ cats, ...a }) => a); } catch (e) { console.log(`Błąd: ${name}, ${src}: ${e.message}`); failed.add(`${src} (${name})`); return []; } }));
     const seen = new Set();
     return { name, items: got.flat().sort((a, b) => b.at - a.at).filter(a => !seen.has(a.url) && seen.add(a.url)).slice(0, 50) };
   }));
