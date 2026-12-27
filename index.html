@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' https:;style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'self';manifest-src 'self';worker-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Skrót dnia</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Skrót dnia"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#c8102e"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+
+:root{--bg:#fff;--ink:#1c1012;--dim:#6d5a5c;--line:#e8dcdd;--red:#c8102e;--soft:#fbe9eb;--link:#b00d27}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a0d0e;--ink:#f8eeee;--dim:#bda5a7;--line:#3d2628;--red:#9d1029;--soft:#321a1d;--link:#ff97a3}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-stretch:80%;font-weight:750;line-height:1.1;overflow-wrap:anywhere}
+[hidden]{display:none!important}.in{width:100%;max-width:760px;margin:0 auto;padding-left:18px;padding-right:18px}
+header{background:var(--red);color:#fff;flex:none;padding-top:env(safe-area-inset-top)}header :focus-visible{outline-color:#fff}
+.top{display:flex;align-items:center;gap:4px;padding-top:8px}h1{font-size:26px;font-weight:800;flex:1}
+.top button{width:46px;height:46px;padding:11px;margin-right:-6px}.top svg{display:block;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#refresh.on svg{animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+#q{width:100%;height:46px;margin-top:8px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:#1c1012}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:20px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:0;font-weight:550;border-bottom:4px solid transparent}.tabs [aria-pressed=true]{border-color:#fff;font-weight:750}
+main{flex:1;overflow-y:auto}
+#msg{background:var(--soft)}#msg p{padding-top:12px;padding-bottom:12px}
+.lead{background:var(--red);color:#fff}.lead img{display:block;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;object-fit:cover}
+.lead button{display:block;width:100%;text-align:left;padding:20px 0 24px}.lead h2{font-size:clamp(28px,8.4vw,44px);line-height:1.05}
+.meta{font-size:14px;color:var(--dim);margin-top:8px}.lead .meta{color:#fff}
+.row{display:flex;gap:14px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}.row div{flex:1}
+.row h3{font-size:20px}.row img{flex:none;width:92px;height:92px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.row.read h3{font-weight:500;color:var(--dim)}
+.empty{padding:56px 0;text-align:center}.empty h2{font-size:28px;margin-bottom:8px}.empty p,.note{color:var(--dim)}.note{font-size:14px;padding:14px 0 24px}
+.bar{flex:none;display:flex;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 10px));border-top:1px solid var(--line);background:var(--bg)}
+.bar button{flex:1;min-height:56px;font-weight:550;color:var(--dim)}.bar [aria-pressed=true]{color:var(--link);font-weight:750}
+.set h2{font-size:26px;margin:26px 0 6px}.line{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}
+.line span{flex:1;overflow-wrap:anywhere}.line input{width:24px;height:24px;accent-color:var(--red)}.line button{color:var(--link);font-weight:650}
+.go{background:var(--red)!important;color:#fff!important;font-weight:700;border-radius:12px;padding:0 20px;min-height:50px}
+#sheet{position:fixed;inset:0;background:#1c1012aa;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+#card{width:100%;max-width:760px;max-height:90%;overflow-y:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom))}
+#card h2{font-size:28px}#rt{margin-top:16px;font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.acts button{flex:1 1 90px;min-height:50px;padding:0 10px;border-radius:12px;background:var(--soft);font-weight:650}.acts .go{flex:1 1 100%;display:flex;align-items:center;justify-content:center;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><div class="in top"><h1>Skrót dnia</h1>
+<button id="find" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+<button id="refresh" aria-label="Odśwież"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6M20 3.5v5.1h-5.1"/></svg></button></div>
+<div class="in" id="qb" hidden><input id="q" type="search" placeholder="Szukaj w pobranych wiadomościach" aria-label="Szukaj w pobranych wiadomościach"></div>
+<nav class="in tabs" id="tabs" aria-label="Działy"></nav></header>
+<main id="main"><div id="msg" role="status" hidden><p class="in" id="msgt"></p></div><div id="list"></div>
+<div id="set" class="in set" hidden><h2>Redakcje</h2><div id="srcs"></div><p class="note">Własne działy dopisujesz w pliku kanaly.json na GitHubie. Zapisane wiadomości zostają tylko na tym telefonie.</p></div></main>
+<nav class="bar" aria-label="Widok"><button id="vnews">Wiadomości</button><button id="vsaved">Zapisane</button><button id="vset">Źródła</button></nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div id="card"><h2 id="rh"></h2><p class="meta" id="rm"></p><p id="rt"></p>
+<div class="acts"><a class="go" id="ro" target="_blank" rel="noopener noreferrer">Czytaj cały artykuł</a><button id="rs"></button><button id="rp">Udostępnij</button><button id="rc">Zamknij</button></div></div></div>
+<script>{
+const $=i=>document.getElementById(i);
+const KEY='skrot',store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let S={saved:[],read:[],off:[],...load(KEY,{})},C=load('cache',{at:0,sections:[],failed:[]}),checked=0;const save=()=>store(KEY,S);
+let tab='Najważniejsze',view='news',cur=null,busy=false;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const say=t=>{$('msg').hidden=!t;$('msgt').textContent=t||''};
+const names=()=>C.sections.map(x=>x.name);
+const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<1?'przed chwilą':m<60?m+' min temu':m<1440?Math.floor(m/60)+' godz. temu':new Date(t).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})};
+const meta=a=>[a.src,ago(a.at)].filter(Boolean).join(', ');
+const list=t=>(C.sections.find(x=>x.name===t)?.items||[]).filter(a=>!S.off.includes(a.src));
+const pic=(a,k)=>{const i=el('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();i.src=a.img;return i};
+function draw(){
+  const T=$('tabs'),x=T.scrollLeft,n=names();if(!n.includes(tab))tab=n[0]||'Najważniejsze';
+  T.replaceChildren(...n.map(t=>{const b=el('button','',t);b.setAttribute('aria-pressed',view==='news'&&t===tab);b.onclick=()=>go(t);return b}));T.scrollLeft=x;
+  for(const v of['news','saved','set'])$('v'+v).setAttribute('aria-pressed',view===v);
+  $('refresh').classList.toggle('on',busy);$('set').hidden=view!=='set';$('list').hidden=view==='set';$('qb').hidden=!searching||view==='set';
+  if(view==='set')return settings();
+  const q=searching?$('q').value.trim().toLowerCase():'',seen=new Set();
+  const items=view==='saved'?S.saved.filter(a=>(a.title+a.sum).toLowerCase().includes(q)):q?n.flatMap(list).filter(a=>!seen.has(a.url)&&seen.add(a.url)&&(a.title+' '+a.sum).toLowerCase().includes(q)).sort((a,b)=>b.at-a.at):list(tab);
+  const L=$('list'),box=el('div','in');L.replaceChildren();
+  if(!items.length){const e=el('div','empty');e.append(el('h2','',q?'Brak wyników':view==='saved'?'Nic tu jeszcze nie ma':busy?'Pobieram wiadomości':'Brak wiadomości'),el('p','',q?'Spróbuj innego słowa.':view==='saved'?'Otwórz wiadomość i stuknij „Zapisz”.':busy?'':'Sprawdź internet i stuknij strzałkę na górze.'));box.append(e)}
+  items.slice(0,80).forEach((a,i)=>{
+    const lead=!i&&view==='news'&&!q,b=el('button',lead?'':'row'+(view==='news'&&S.read.includes(a.url)?' read':''));b.onclick=()=>show(a);
+    if(lead){const w=el('div','lead'),k=el('div','in');b.append(el('h2','',a.title),el('p','meta',meta(a)));k.append(b);if(a.img)w.append(pic(a));w.append(k);L.append(w)}
+    else{const d=el('div');d.append(el('h3','',a.title),el('p','meta',meta(a)));b.append(d);if(a.img)b.append(pic(a));box.append(b)}});
+  L.append(box)}
+function settings(){
+  $('srcs').replaceChildren(...(C.sources||[]).map(s=>{const l=el('label','line'),c=el('input');c.type='checkbox';c.checked=!S.off.includes(s);c.onchange=()=>{S.off=c.checked?S.off.filter(z=>z!==s):[...S.off,s];save();draw()};l.append(el('span','',s),c);return l}))}
+const stale=()=>Date.now()-checked>3e5;
+function go(t){tab=t;view='news';if(searching)toggle(false);say('');draw();$('main').scrollTop=0;$('tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(stale())refresh()}
+async function refresh(){
+  if(busy)return;busy=true;$('refresh').classList.add('on');let m='';
+  try{const r=await fetch('news.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!Array.isArray(d.sections))throw 0;C=d;checked=Date.now();store('cache',C);
+    if(Date.now()-d.at>108e5)m='Ostatnia aktualizacja: '+ago(d.at)+'. Sprawdź zakładkę Actions na GitHubie.';else if(d.failed?.length)m='Nie udało się pobrać: '+d.failed.join(', ')+'.'}
+  catch{m='Brak połączenia.'+(C.at?' Pokazuję wiadomości pobrane '+ago(C.at)+'.':'')}
+  busy=false;say(m);const y=$('main').scrollTop;draw();$('main').scrollTop=y}
+const isSaved=a=>S.saved.some(s=>s.url===a.url),label=()=>$('rs').textContent=isSaved(cur)?'Usuń':'Zapisz';
+function show(a){cur=a;$('rh').textContent=a.title;$('ro').href=/^https:/.test(a.url)?a.url:'#';$('rm').textContent=meta(a);$('rt').textContent=a.sum||'Ten kanał podaje tylko tytuł. Resztę przeczytasz na stronie redakcji.';label();
+  if(!S.read.includes(a.url)){S.read=[...S.read,a.url].slice(-500);save()}$('sheet').hidden=false;$('card').scrollTop=0;$('ro').focus({preventScroll:true})}
+function hide(){$('sheet').hidden=true;const y=$('main').scrollTop;draw();$('main').scrollTop=y}
+$('sheet').onclick=e=>{if(e.target===$('sheet'))hide()};$('rc').onclick=hide;$('rp').onclick=async()=>{try{if(navigator.share)await navigator.share({title:cur.title,url:cur.url});else{await navigator.clipboard.writeText(cur.url);$('rp').textContent='Skopiowano link'}}catch{}};
+$('rs').onclick=()=>{S.saved=isSaved(cur)?S.saved.filter(s=>s.url!==cur.url):[cur,...S.saved];if(!save())$('rt').textContent='Brak miejsca. Usuń część zapisanych wiadomości.';label()};
+let searching=false;function toggle(v){searching=v;$('q').value='';draw();if(v)$('q').focus()}
+$('find').onclick=()=>{if(view==='set')view='news';toggle(!searching)};$('q').oninput=draw;$('refresh').onclick=()=>{if(view!=='news'){view='news';draw()}refresh()};
+const sw=v=>()=>{view=v;searching=false;$('q').value='';say('');draw();$('main').scrollTop=0};for(const v of['news','saved','set'])$('v'+v).onclick=sw(v);
+const dark=matchMedia('(prefers-color-scheme:dark)'),theme=()=>document.documentElement.dataset.theme=dark.matches?'dark':'light';dark.onchange=theme;theme();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stale())refresh()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)hide()});
+draw();refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
