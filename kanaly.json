@@ -7,9 +7,11 @@
     "Geopolityka": { "OSW": "https://www.osw.waw.pl/pl/rss.xml", "Konflikty.pl": "https://www.konflikty.pl/feed/" },
     "Gospodarka i biznes": { "Euronews": "https://pl.euronews.com/rss?level=vertical&name=business", "XYZ": "https://xyz.pl/feed/" },
     "Energetyka": { "Energetyka24": "https://energetyka24.com/_rss", "OilPrice": "https://oilprice.com/rss/main" },
-    "Rynki (ang.)": { "Yahoo Finance": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC,GC=F,CL=F,EURUSD=X&region=US&lang=en-US", "CNBC": "https://www.cnbc.com/id/10000664/device/rss/rss.html" },
-    "Świat (ang.)": { "Axios": "https://api.axios.com/feed/", "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml", "Kyiv Independent": "https://kyivindependent.com/news-archive/rss/" },
+    "Świat (ang.)": { "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml", "France 24": "https://www.france24.com/en/rss", "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml", "Kyiv Independent": "https://kyivindependent.com/news-archive/rss/" },
+    "Polityka (ang.)": { "Axios": "https://api.axios.com/feed/", "Politico": "https://www.politico.eu/feed/" },
+    "Rynki (ang.)": { "Yahoo Finance": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC,GC=F,CL=F,EURUSD=X&region=US&lang=en-US", "Bloomberg": "https://www.bloomberg.com/feeds/economics/news.rss", "CNBC": "https://www.cnbc.com/id/10000664/device/rss/rss.html" },
     "Wojsko (ang.)": { "Defense News": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml", "Breaking Defense": "https://breakingdefense.com/feed/" },
-    "Analizy (ang.)": { "Foreign Policy": "https://foreignpolicy.com/feed/", "The Diplomat": "https://thediplomat.com/feed/", "War on the Rocks": "https://warontherocks.com/feed/" }
+    "Analizy (ang.)": { "The Economist": "https://www.economist.com/international/rss.xml", "Foreign Policy": "https://foreignpolicy.com/feed/", "War on the Rocks": "https://warontherocks.com/feed/" },
+    "Azja (ang.)": { "The Diplomat": "https://thediplomat.com/feed/", "BBC": "https://feeds.bbci.co.uk/news/world/asia/rss.xml" }
   }
 }
