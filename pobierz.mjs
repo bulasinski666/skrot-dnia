@@ -30,8 +30,7 @@ if (process.argv[1]?.endsWith('pobierz.mjs')) {
   const sections = await Promise.all(Object.entries(cfg.działy || cfg).map(async ([name, feeds]) => {
     const got = await Promise.all(Object.entries(feeds).map(async ([src, f]) => { const { url: u, bez = [] } = typeof f === 'string' ? { url: f } : f; sources.add(src); try { return parse(await get(u), src, u).filter(a => !bad(a) && !a.cats.some(c => bez.includes(c))).slice(0, 20).map(({ cats, ...a }) => a); } catch (e) { console.log(`Błąd: ${name}, ${src}: ${e.message}`); failed.add(`${src} (${name})`); return []; } }));
     const seen = new Set();
-    return { name, items: got.flat().sort((a, b) => b.at - a.at).filter(a => !seen.has(a.url) && seen.add(a.url)).slice(0, 120) };  }));
-  const n = sections.reduce((s, x) => s + x.items.length, 0); console.log('Wiadomości:', n);
+    return { name, items: got.flat().sort((a, b) => b.at - a.at).filter(a => !seen.has(a.url) && seen.add(a.url)).slice(0, 250) }; }));  const n = sections.reduce((s, x) => s + x.items.length, 0); console.log('Wiadomości:', n);
   if (!n) process.exit(1); // zostaje poprzednia wersja strony
   await mkdir(out, { recursive: true });
   await writeFile(out + '/news.json', JSON.stringify({ at: Date.now(), sources: [...sources], failed: [...failed], sections }));
