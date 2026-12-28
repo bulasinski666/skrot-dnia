@@ -1,11 +1,33 @@
 {
-  "pomijaj": ["PiS", "Koalicja Obywatelska", "Koalicji Obywatelskiej", "Konfederacj*", "Lewic*", "PSL", "Polska 2050", "Polski 2050", "Partia Razem", "Sejm*", "poseł", "posłank*", "posłowie", "Premier League", "Manchester United", "Manchester City", "NBA", "NFL", "piłkarz*", "piłkarsk*", "horoskop*", "Lotto", "celebryt*", "sylwest*", "statków wycieczkowych"],
+  "pomijaj": ["PiS", "Koalicja Obywatelska", "Koalicji Obywatelskiej", "Konfederacj*", "Lewic*", "PSL", "Polska 2050", "Polski 2050", "Partia Razem", "Sejm*", "poseł", "posłank*", "posłowie", "Premier League", "Manchester United", "Manchester City", "NBA", "NFL", "piłkarz*", "piłkarsk*", "horoskop*", "Lotto", "celebryt*", "sylwest*", "statków wycieczkowych", "wypadek", "wypadku", "tragiczn*", "awantur*", "oburz*", "internauc*", "burza w sieci", "pod choinkę"],
   "działy": {
-    "Świat": { "Euronews": "https://pl.euronews.com/rss", "Polsat News": "https://www.polsatnews.pl/rss/swiat.xml", "RMF24": "https://www.rmf24.pl/fakty/swiat/feed", "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml", "France 24": "https://www.france24.com/en/rss", "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml", "Kyiv Independent": "https://kyivindependent.com/news-archive/rss/" },
-    "Polityka": { "Axios": "https://api.axios.com/feed/", "Politico": "https://rss.politico.com/politics-news.xml" },
-    "Geopolityka": { "OSW": "https://www.osw.waw.pl/pl/rss.xml", "The Economist": "https://www.economist.com/international/rss.xml", "Foreign Policy": "https://foreignpolicy.com/feed/", "The Diplomat": "https://thediplomat.com/feed/" },
-    "Wojsko": { "Defence24": "https://defence24.pl/_rss", "Konflikty.pl": "https://www.konflikty.pl/feed/", "Defense News": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml", "Breaking Defense": "https://breakingdefense.com/feed/", "War on the Rocks": "https://warontherocks.com/feed/" },
-    "Gospodarka": { "Euronews": "https://pl.euronews.com/rss?level=vertical&name=business", "XYZ": "https://xyz.pl/feed/", "Yahoo Finance": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC,GC=F,CL=F,EURUSD=X&region=US&lang=en-US", "Bloomberg": "https://www.bloomberg.com/feeds/economics/news.rss", "CNBC": "https://www.cnbc.com/id/10000664/device/rss/rss.html" },
-    "Energetyka": { "Energetyka24": "https://energetyka24.com/_rss", "OilPrice": "https://oilprice.com/rss/main" }
+    "Polska": {
+      "Defence24": "https://defence24.pl/_rss",
+      "Cyberdefence24": "https://cyberdefence24.pl/_rss",
+      "Energetyka24": "https://energetyka24.com/_rss",
+      "Konflikty.pl": "https://www.konflikty.pl/feed/",
+      "OSW": "https://www.osw.waw.pl/pl/rss.xml",
+      "XYZ": "https://xyz.pl/feed/",
+      "300Gospodarka": "https://300gospodarka.pl/feed",
+      "Euronews": "https://pl.euronews.com/rss"
+    },
+    "Świat": {
+      "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "France 24": "https://www.france24.com/en/rss",
+      "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml",
+      "Kyiv Independent": "https://kyivindependent.com/news-archive/rss/",
+      "Axios": "https://api.axios.com/feed/",
+      "Politico": "https://rss.politico.com/politics-news.xml",
+      "Bloomberg": "https://www.bloomberg.com/feeds/economics/news.rss",
+      "Yahoo Finance": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC,GC=F,CL=F,EURUSD=X&region=US&lang=en-US",
+      "CNBC": "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+      "OilPrice": "https://oilprice.com/rss/main",
+      "The Economist": "https://www.economist.com/international/rss.xml",
+      "Foreign Policy": "https://foreignpolicy.com/feed/",
+      "The Diplomat": "https://thediplomat.com/feed/",
+      "Defense News": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml",
+      "Breaking Defense": "https://breakingdefense.com/feed/",
+      "War on the Rocks": "https://warontherocks.com/feed/"
+    }
   }
 }
