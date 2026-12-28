@@ -17,7 +17,7 @@ export function parse(xml, src, base) {
     const cats = [...x.matchAll(/<category[^>]*>([^<]*(?:<!\[CDATA\[[^\]]*\]\]>)?[^<]*)/gi)].map(m => attr(m[0], 'term') || dec(m[1].replace(/<!\[CDATA\[|\]\]>/g, '')).trim());
     const at = Date.parse(raw(x, 'pubDate') || raw(x, 'published') || raw(x, 'updated') || raw(x, 'dc:date')) || 0;
     return { title, url, sum, cats, src, img: pic ? https(attr(pic, 'url') || attr(pic, 'href'), base) : im ? https(attr(im[0], 'src'), base) : '', at: Math.min(at, Date.now()) };
-  }).filter(a => a.title && a.url && !/\/sports?\//i.test(a.url));}
+  }).filter(a => a.title && a.url && !/\/(sports?|videos?|culture|travel|lifestyle)\//i.test(a.url)); }
 async function get(u) {
   const r = await fetch(u, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'SkrotDnia/1.0 (prywatny czytnik RSS)', accept: 'application/rss+xml, application/xml, text/xml, */*;q=0.5' } });
   if (!r.ok) throw Error('HTTP ' + r.status);
